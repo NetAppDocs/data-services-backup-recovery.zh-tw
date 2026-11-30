@@ -23,7 +23,7 @@ summary: 審查搭配 ONTAP 磁碟區的 NetApp Backup and Recovery 已知限制
 +
 有關更多詳細信息，請參閱博客文章 https://community.netapp.com/t5/Tech-ONTAP-Blogs/BlueXP-Backup-and-Recovery-Feature-Blog-May-23-Updates/ba-p/444052["NetApp Backup and Recovery功能部落格 2023 年 5 月"^]。
 
-* 只有在 Console 代理程式部署於 Azure 中國區域時，NetApp Backup and Recovery 才能將 Cloud Volumes ONTAP 和內部部署的 ONTAP 系統備份至 Microsoft Azure 中國（21Vianet）區域的 Azure Blob 儲存設備。位於商業 Azure 區域、Azure Government 或內部部署的 Console 代理程式無法備份至 Azure 中國。Console 代理程式也必須以標準模式執行，而非受限模式。
+* 只有在中國北 3 區部署 Console 代理程式時，NetApp Backup and Recovery 才能將 Cloud Volumes ONTAP 和內部部署 ONTAP 系統備份到 Microsoft Azure 中國（世紀互聯）北 3 區的 Azure Blob 儲存設備。不支援其他 Azure 中國區域。位於商業 Azure 區域、Azure Government 或內部部署的 Console 代理程式無法備份到 Azure 中國。Console 代理程式也必須以標準模式執行，而非受限模式。
 +
 有關在 Azure 中建立控制台代理的詳細信息，請參閱 https://docs.netapp.com/us-en/console-setup-admin/task-install-connector-azure-bluexp.html["在 Azure 中安裝控制台代理"^]。
 

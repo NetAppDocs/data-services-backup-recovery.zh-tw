@@ -281,7 +281,7 @@ https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["了解有�
 * link:prev-ontap-backup-onprem-ontaps3.html["將本地ONTAP備份到ONTAP S3"]
 
 
-若要備份到 Azure 中國（21Vianet）的 Azure Blob 儲存設備，請在 Azure 中國區域中以標準模式部署 Console 代理程式。如需詳細資訊，請參閱上文列出的 Azure 備份程序。
+若要備份到 Azure China (21Vianet) 的 Azure Blob 儲存設備，請在 China North 3 區域以標準模式部署 Console 代理程式。如需詳細資訊，請參閱上文列出的 Azure 備份程序。
 
 
 

@@ -36,7 +36,7 @@ image:diagram_cloud_backup_cvo_azure.png["此圖顯示了NetApp Backup and Recov
 支援的 Azure 區域:: 所有 Azure 商業區域和 Azure 政府區域均支援 NetApp Backup and Recovery。
 +
 --
-當 Console 代理程式部署在 Azure 中國區域（中國東部、中國東部 2、中國東部 3、中國北部、中國北部 2 或中國北部 3）時，Azure 中國（世紀互聯）區域也支援 NetApp Backup and Recovery。Console 代理程式會根據其所在區域，自動使用 Azure 中國管理、登入及 Blob 儲存設備端點。位於其他 Azure 雲端中的 Console 代理程式無法備份至 Azure 中國。如需 Azure 中國的 Console 代理程式需求詳細資料，請參閱 <<準備控制台代理>>。
+當控制台代理程式部署在中國北區 3 區域時，Azure 中國（世紀互聯）北區 3 區域也支援 NetApp Backup and Recovery。不支援其他 Azure 中國區域。控制台代理程式會根據其所在區域，自動使用 Azure 中國管理、登入及 Blob 儲存設備端點。位於其他 Azure 雲端中的控制台代理程式無法備份至 Azure 中國。如需 Azure 中國控制台代理程式需求的詳細資訊，請參閱 <<準備控制台代理>>。
 
 預設情況下， NetApp Backup and Recovery為 Blob 容器提供本機冗餘 (LRS) 以優化成本。如果您想要確保資料在不同區域之間複製，則可以在啟動NetApp Backup and Recovery後將此設定變更為區域冗餘 (ZRS)。請參閱 Microsoft 說明 https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration?tabs=portal["變更儲存帳戶的複製方式"^]。
 
@@ -81,7 +81,7 @@ NOTE: 您可以在同一 Cloud Volumes ONTAP 系統中為不同的物件存放�
 
 控制台代理可以安裝在具有完全或有限網際網路存取權限（「標準」或「受限」模式）的 Azure 區域。 https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["有關詳細信息，請參閱NetApp Console部署模式"^] 。
 
-若要備份到 Azure China，請在 Azure China 區域中以標準模式部署 NetApp Console 代理程式（不支援受限模式）。允許從 NetApp Console 代理程式傳出 HTTPS（連接埠 443）到 `*.chinacloudapi.cn`，包括 `login.chinacloudapi.cn`和 `management.chinacloudapi.cn`，以及 NetApp Console 代理程式所需的其他端點。
+若要備份到 Azure China，請在 China North 3 區域以標準模式部署 Console 代理程式（不支援受限模式）。允許從 Console 代理程式到 `*.chinacloudapi.cn` 的傳出 HTTPS（連接埠 443），包括 `login.chinacloudapi.cn` 和 `management.chinacloudapi.cn`，以及 Console 代理程式所需的其他端點。
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["了解控制台代理"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["在 Azure 中以標準模式（完全網際網路存取）部署控制台代理"^]
