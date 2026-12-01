@@ -23,8 +23,22 @@ summary: 在使用 NetApp Backup and Recovery 保護虛擬機器之前，請先�
 
 NetApp Backup and Recovery 不支援對 Hyper-V 工作負載執行這些動作：
 
-* 在 NetApp Console 本機部署的備份與還原預覽版本中，僅支援將備份至物件儲存的 ONTAP S3 和 StorageGRID 目標。此預覽版本不支援備份歸檔。
-* NetApp Backup and Recovery 目前不支援保護託管在 FlexGroup 磁碟區上的 Hyper-V LUN。
+* NetApp Backup and Recovery 不支援保護託管在 FlexGroup Volume 上的 Hyper-V LUN。
 * 您無法使用來自多個 Hyper-V 主機的虛擬機器建立資源群組。
 * 無論 Hyper-V 中的「處理器相容性」設定為何，您都無法在具有不同 CPU 廠商的系統之間（Intel 到 AMD 或反之亦然）還原 VM 或 VM 資料。此設定僅支援同一廠商不同世代之間的相容性（例如，Intel 到 Intel 或 AMD 到 AMD）。
+* Hyper-V 工作負載不支援 S3 相容物件儲存。
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== NetApp Console 本機部署中的物件儲存限制
+
+在 NetApp Console 本機部署中，您可以將工作負載備份到 Amazon S3、Azure Blob 儲存設備、StorageGRID、ONTAP S3 和與 S3 相容的物件儲存。適用下列物件儲存限制：
+
+* 不支援將 Google Cloud Storage 用作備份目標。
+* S3 相容物件儲存僅支援 ONTAP Volume 和 Kubernetes 工作負載。
+* DataLock 與歸檔不支援用於備份至 S3 相容的物件儲存。
+* 對於與 S3 相容的物件儲存，備份與恢復會建立儲存桶。您無法使用現有的儲存桶或設定儲存桶層級的加密選項。
+* MetroCluster 組態不支援與 S3 相容的物件儲存。
 

@@ -55,8 +55,7 @@ FlexVol® Volume 沒有此類限制：您可以選擇系統中的所有 FlexVol�
 [[backup-to-object-limitations-for-ontap-volumes]]
 == ONTAP磁碟區的備份到物件限制
 
-* 在 NetApp Console 本機部署的備份與還原預覽版本中，僅支援將備份至物件儲存的 ONTAP S3 和 StorageGRID 目標。此預覽版本不支援備份歸檔。
-* 備份資料時，NetApp Backup and Recovery 不會保留 NetApp Volume 加密（NVE）。NVE Volume 上的加密資料會在傳輸至目的地時解密，且不會保留加密。
+* 備份資料時，NetApp Backup and Recovery 不會保留 NetApp Volume 加密（NVE）。這表示 NVE Volume 上的加密資料在資料傳輸至目的地時會被解密，且不會保留加密。
 +
 有關這些加密類型的說明，請參閱https://docs.netapp.com/us-en/ontap/encryption-at-rest/configure-netapp-volume-encryption-concept.html["配置NetApp卷加密概述"^]。
 
@@ -88,6 +87,20 @@ FlexVol® Volume 沒有此類限制：您可以選擇系統中的所有 FlexVol�
 * 不支援 SM-BC 配置。
 * ONTAP 不支援從單一 Volume 將 SnapMirror 關係連出至多個物件存放區；因此，NetApp Backup and Recovery 不支援此組態。
 * 目前，Amazon S3、Google Cloud Platform（GCP）、Azure 和 StorageGRID 均支援物件儲存上的 WORM／合規模式。這稱為 DataLock 功能，必須透過 NetApp Backup and Recovery 設定來管理，而不是透過雲端供應商介面。
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+=== NetApp Console 本機部署中的物件儲存限制
+
+在 NetApp Console 本機部署中，您可以將工作負載備份到 Amazon S3、Azure Blob 儲存設備、StorageGRID、ONTAP S3 和與 S3 相容的物件儲存。適用下列物件儲存限制：
+
+* 不支援將 Google Cloud Storage 用作備份目標。
+* S3 相容物件儲存僅支援 ONTAP Volume 和 Kubernetes 工作負載。
+* DataLock 與歸檔不支援用於備份至 S3 相容的物件儲存。
+* 對於與 S3 相容的物件儲存，備份與恢復會建立儲存桶。您無法使用現有的儲存桶或設定儲存桶層級的加密選項。
+* MetroCluster 組態不支援與 S3 相容的物件儲存。
 
 
 

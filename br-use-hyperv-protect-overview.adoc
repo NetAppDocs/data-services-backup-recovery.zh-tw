@@ -4,7 +4,7 @@ permalink: br-use-hyperv-protect-overview.html
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
 summary: 將內部部署 ONTAP 系統中的 Hyper-V 虛擬機器備份到主要與次要儲存設備，並還原它們以保護您的資料。 
 ---
-= 使用 NetApp Backup and Recovery 保護 Hyper-V 工作負載
+= 了解 NetApp Backup and Recovery 中的 Hyper-V 工作負載保護
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -15,8 +15,6 @@ summary: 將內部部署 ONTAP 系統中的 Hyper-V 虛擬機器備份到主要�
 
 [role="lead"]
 使用 NetApp Backup and Recovery 備份和還原託管在 CIFS 共用區上的獨立式 Hyper-V 虛擬機器、容錯移轉叢集執行個體和 SCVMM 佈建的虛擬機器。
-
-您可以將 Hyper-V 工作負載備份到 Amazon S3 或 StorageGRID，並將其還原至內部部署的 Hyper-V 主機。
 
 使用 NetApp Backup and Recovery 實作 3-2-1 保護策略，在兩個不同的儲存設備系統上保留三份來源資料複本，並在雲端保留一份複本。3-2-1 方法的優點包括：
 

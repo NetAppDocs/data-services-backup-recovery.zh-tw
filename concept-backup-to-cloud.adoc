@@ -18,7 +18,7 @@ NetApp Backup and Recovery 透過本機快照、複寫和物件儲存備份來�
 
 工作負載是指系統內資源的邏輯分組，作為一個整體進行管理，以實現保護、治理、偵測和復原。在 Backup and Recovery 中，工作負載就是您需要保護的單元。其意義取決於資料來源：對於 Kubernetes，工作負載指的是應用程式；對於虛擬機器環境，它指的是虛擬機器；對於資料庫環境，它指的是資料庫。
 
-所有 ONTAP 系統均已內建備份與恢復功能，因此無需額外的硬體或媒體閘道。這使備份作業簡單且具成本效益。NetApp Console 簡化了任何備份策略的實作，包括所有 3-2-1 備份方案，而無需多個資源管理器或專業人員。
+所有 ONTAP 系統均已內建備份與恢復支援，因此無需額外的硬體或媒體閘道。內建支援使備份作業簡單且符合成本效益。NetApp Console 簡化了任何備份策略實作，包括所有 3-2-1 備份方案，無需多個資源管理程式或專業人員。
 
 
 
@@ -49,7 +49,7 @@ NetApp Backup and Recovery 透過本機快照、複寫和物件儲存備份來�
 ** 使用NetApp Backup and Recovery保護您的 VMware VM 和資料儲存。
 ** 將 VMware 工作負載備份到支援的儲存供應商。
 ** 將 VMware 資料從雲端還原到本機 vCenter。
-** 您可以將虛擬機器還原到與備份完全相同的位置或其他位置。
+** 將虛擬機器還原到備份所在的相同位置或備用位置。
 ** 使用NetApp Backup and Recovery，無需SnapCenter Plug-in for VMware vSphere。
 ** 參考link:br-use-vmware-protect-overview.html["保護 VMware 工作負載"]。
 
@@ -153,9 +153,9 @@ NetApp Backup and Recovery提供免費試用版，讓您在限定時間內無需
 
 您可以從三種授權選項中進行選擇：
 
-* *自帶授權 (BYOL)*：從NetApp購買基於期限（1 年、2 年或 3 年）和基於容量（以 1-TiB 為增量）的授權。在NetApp Console中輸入提供的序號進行啟動。該許可證涵蓋您組織中的所有來源系統。當期限或容量達到限制時，需要續約。
+* *自帶授權 (BYOL)*：向 NetApp 購買以期限為基礎（一年、兩年或三年）和以容量為基礎（以 1-TiB 為增量）的授權。在 NetApp Console 中輸入提供的序號以進行啟動。該授權涵蓋您組織中的所有來源系統。當達到期限或容量限制時，需要進行續約。
 * *隨用隨付 (PAYGO)*：透過您的雲端供應商市場訂閱，並依每 GiB 備份資料付費，按月計費。無需預先付款。首次註冊時可享有 30 天的免費試用。如需詳細資訊，請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-paygo-subscription["使用NetApp Backup and Recovery按需付費訂閱"]。
-* *按期限簽訂合約*：可透過 AWS 和 Azure 市場取得，期限為 6 個月或按年遞增。提供兩種年度合約：
+* *按期限簽訂合約*：可透過 AWS 和 Azure Marketplace 取得，期限為六個月或一年。提供兩種年度合約：
 +
 ** *雲端備份*：備份Cloud Volumes ONTAP和本地ONTAP資料。
 ** *CVO 專業版*：捆綁了Cloud Volumes ONTAP和NetApp Backup and Recovery， Cloud Volumes ONTAP磁碟區可進行無限備份（備份容量不計入許可證）。
@@ -207,7 +207,7 @@ NetApp Backup and Recovery可保護下列類型的工作負載：
 * Google Cloud Storage（僅限 ONTAP 磁碟區和 Kubernetes 工作負載）
 * StorageGRID
 * ONTAP S3
-* S3 相容儲存（僅限 ONTAP Volumes 工作負載）
+* 相容於 S3 的儲存設備（僅限 ONTAP Volumes 工作負載）
 
 
 
@@ -229,7 +229,7 @@ NOTE: 還支援從主存儲到對象存儲，而不僅僅是從二級存儲到�
 [[where-backups-reside-in-object-store-locations]]
 === 備份在物件儲存位置的位置
 
-備份副本儲存在 NetApp Console 於您的雲端帳戶中建立的物件存放區中。每個叢集或系統都有一個物件存放區，且 Console 會以下列方式命名該物件存放區： `netapp-backup-clusteruuid`。請勿刪除此物件存放區。
+備份複本儲存在 NetApp Console 於您的雲端帳戶中建立的物件存放區中。Console 將物件存放區命名如下： `netapp-backup-clusteruuid`。請勿刪除此物件存放區。
 
 * 在 AWS 中， NetApp Console可以實現以下功能： https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html["Amazon S3 阻止公共存取功能"^]在 S3 鏟斗上。
 * 在 Azure 中，NetApp Console 使用新的或現有的資源群組，該資源群組包含用於 Blob Container 的儲存設備帳戶。Console https://docs.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent["阻止公眾存取您的 Blob 數據"]預設情況下。

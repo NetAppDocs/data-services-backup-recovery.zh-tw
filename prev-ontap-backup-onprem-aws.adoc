@@ -48,6 +48,33 @@ NOTE: 如果您使用私有 VPC 端點進行備份或還原資料傳輸，則其
 
 
 
+[[requirements-for-netapp-console-local-deployment]]
+== NetApp Console 本地部署的要求
+
+NetApp Console 本機部署不使用 Console 代理程式。如果您在 NetApp Console 本機部署中使用備份與恢復，請略過此頁面上的 Console 代理程式小節，並改為符合下列要求。
+
+* *認證資料*：在 NetApp Console 本機部署中新增您的 AWS 帳戶認證資料（存取金鑰 ID 和秘密存取金鑰）。備份與恢復會使用它們來建立和設定儲存貯體，並在瀏覽和還原期間讀取備份。
+* *權限*：AWS 使用者需要以下權限：
++
+** 建立和設定 S3 儲存桶：標記、加密、物件鎖定、生命週期規則、儲存桶原則、所有權控制和封鎖公用存取
+** 列出、讀取與刪除備份儲存桶中的物件
+** 如果您使用自己的加密金鑰，請描述 KMS 金鑰
+** 如果您使用 AWS PrivateLink，請描述 VPC 端點、VPC 和區域（EC2）
+** 讀取儲存桶大小計量（CloudWatch）
+
+
+* *網路*：
++
+** ONTAP 叢集間 LIF 需要透過 HTTPS（連接埠 443）存取 S3 端點，或者如果您使用 AWS PrivateLink，則需要存取 VPC 端點。
+** NetApp Console 本機部署叢集需要透過 HTTPS 存取下列 AWS 端點，直接或透過您的 Proxy： `s3.<region>.amazonaws.com`、 `*.s3.<region>.amazonaws.com`、 `ec2.<region>.amazonaws.com`、 `kms.<region>.amazonaws.com` 以及 `monitoring.<region>.amazonaws.com`。
+
+
+* *Proxy*：如果您在 NetApp Console 本機部署中設定了 Proxy，備份與恢復會透過該 Proxy 向 AWS 傳送要求。從 ONTAP 到 S3 的備份與恢復資料傳輸絕對不會使用 Proxy，因此請確定 ONTAP 網路可以連線至 Amazon S3。透過 VPC 端點傳送至 S3 的流量不會使用 Proxy。其他 AWS 要求（例如 VPC 端點查閱和 KMS 要求）仍會使用 Proxy。
+* *AWS PrivateLink*：請參閱 <<使用 VPC 終端節點介面配置系統以進行私有連接>> 以了解相關要求。
+
+
+
+
 [[prepare-your-console-agent]]
 == 準備控制台代理
 
@@ -170,7 +197,7 @@ https://docs.netapp.com/us-en/ontap/data-protection/compatible-ontap-versions-sn
 * 叢集需要從控制台代理到叢集管理 LIF 的入站 HTTPS 連線。
 * 每個託管要備份的磁碟區的ONTAP節點上都需要一個叢集間 LIF。這些群集間 LIF 必須能夠存取物件儲存。
 +
-叢集透過連接埠 443 啟動從叢集間 LIF 到 Amazon S3 儲存的出站 HTTPS 連接，以執行備份和還原作業。ONTAP從物件儲存讀取和寫入資料 - 物件儲存從不啟動，它只是回應。
+叢集會從叢集間 LIF 透過連接埠 443 發起傳出 HTTPS 連線至 Amazon S3 儲存設備，以進行備份與恢復作業。ONTAP 會從物件儲存讀取與寫入資料——物件儲存從不發起連線，只會回應。
 
 * 群集間 LIF 必須與ONTAP用於連接物件儲存的 _IPspace_ 相關聯。 https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["了解有關 IP 空間的更多信息"^] 。
 +
@@ -367,6 +394,20 @@ NOTE: 客戶管理的金鑰加密功能僅支援 Amazon FSx for NetApp ONTAP。�
 
 如果您希望從內部部署資料中心透過網際網路與 VPC 建立更安全的連線，可以在備份啟動精靈中選擇 AWS PrivateLink 連線。如果您打算使用 VPN 或 AWS Direct Connect，透過使用私有 IP 位址的 VPC 端點介面來連線內部部署系統，則必須選擇此選項。
 
+[NOTE]
+====
+在 NetApp Console 本機部署中，備份與恢復會查詢您在啟動精靈中所選取的 VPC 端點的 DNS 名稱，並將 ONTAP 設定為將備份資料傳送至該端點。來自 NetApp Console 本機部署的儲存桶作業使用相同的端點。適用下列需求：
+
+* 此端點是儲存桶區域中的 S3 *介面* 端點，並且處於可用狀態。
+* 您的資料中心與 VPC 之間存在私人網路連線，例如 Site-to-Site VPN 或 AWS Direct Connect。ONTAP 叢集間 LIF 與 NetApp Console 本機部署叢集都需要此連線。
+* 端點的安全性群組允許來自這些網路的傳入 HTTPS（連接埠 443）。
+* ONTAP 與 NetApp Console 本地部署所使用的 DNS 伺服器會將端點名稱 (`*.vpce.amazonaws.com`) 解析為端點的私有 IP 位址。請勿使用主機檔案項目置換此名稱。
+* Amazon S3 端點的 CA 憑證安裝在 ONTAP 叢集上，因此 ONTAP 透過 HTTPS 連線到端點。
+
+
+在啟動精靈中，選擇叢集間 LIF 的 IPspace，啟用 *私有端點組態*，然後選擇 VPC 端點。跳過有關 Console 代理程式安全性群組的步驟。
+
+====
 .步驟
 . 使用 Amazon VPC 控制台或命令列建立介面終端節點配置。 https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html["請參閱有關使用 AWS PrivateLink for Amazon S3 的詳細信息"^] 。
 . 修改與控制台代理程式關聯的安全性群組配置。您必須將策略變更為“自訂”（從“完全存取”），並且您必須<<設定 S3 權限,從備份策略新增 S3 權限>>如前所示。
@@ -374,7 +415,7 @@ NOTE: 客戶管理的金鑰加密功能僅支援 Amazon FSx for NetApp ONTAP。�
 如果您使用連接埠 80（HTTP）與私有端點通訊，則無需執行任何其他操作。您現在可以在叢集上啟用 NetApp Backup and Recovery。
 
 +
-如果您使用連接埠 443（HTTPS）與私有端點通信，則必須從 VPC S3 端點複製憑證並將其新增至您的ONTAP集群，如接下來的 4 個步驟所示。
+如果您使用連接埠 443 (HTTPS) 與私有端點通訊，則必須從 VPC S3 端點取得憑證複本，並將其新增至您的 ONTAP 叢集，如下列四個步驟所示。
 
 . 從 AWS 控制台取得端點的 DNS 名稱。
 . 從 VPC S3 端點取得憑證。你可以透過以下方式做到這一點 https://docs.netapp.com/us-en/console-setup-admin/task-maintain-connectors.html#connect-to-the-linux-vm["登入託管控制台代理的虛擬機"^]並運行以下命令。輸入端點的 DNS 名稱時，在開頭新增“bucket”，取代“*”：

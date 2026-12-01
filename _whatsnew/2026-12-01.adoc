@@ -1,0 +1,36 @@
+= NetApp Console 本地部署 GA 版本支援
+:allow-uri-read: 
+
+
+
+
+[[netapp-console-local-deployment-ga-release-support]]
+=== NetApp Console 本地部署 GA 版本支援
+
+在此版本中，NetApp Backup and Recovery 現已支援適用於所有工作負載的 NetApp Console 本機部署 GA 版本。NetApp Console 本機部署是 NetApp Console 的獨立式部署，您可以將其安裝在自己的基礎架構上。GA 版本帶來了以下新功能：
+
+* *Amazon S3 作為備份目標*：您現在可以將內部部署的 ONTAP Volume（包括 FlexGroup Volume）備份到 Amazon S3，並從這些備份中還原。您可以建立新的儲存桶或使用現有的儲存桶，並使用 DataLock 來保護備份免遭刪除與修改。
+* *Azure Blob 儲存設備作為備份目標*：現在您可以將內部部署 ONTAP Volume（包括 FlexGroup Volume）備份到 Azure Blob 儲存設備，並從這些備份還原。您可以建立新的儲存設備帳戶，或使用現有帳戶。
+* *S3 相容物件儲存作為備份目標*：除了 StorageGRID 和 ONTAP S3 之外，您現在還可以將內部部署 ONTAP Volume 備份到第三方 S3 相容物件儲存，例如 Wasabi 或 MinIO。S3 相容物件儲存不支援 DataLock、歸檔與 MetroCluster 組態。
+* *StorageGRID 歸檔至 AWS 或 Azure*：您現在可以將較舊的 StorageGRID 備份分層至 Amazon S3 （S3 Glacier 或 S3 Glacier Deep Archive）或 Azure Blob 儲存設備，以實現低成本的長期保留。
+* *AWS PrivateLink 支援*：現在您可以透過 VPC 中的私有 S3 介面端點，而非公有 S3 端點，將備份流量傳送到 Amazon S3。
+* *Azure Private Link 支援*：NetApp Backup and Recovery 現在可以為您選擇的子網路中的儲存設備帳戶建立 Azure 專用端點，以便備份流量保留在您的專用網路上。
+* *Proxy 支援*：NetApp Backup and Recovery 現在可以透過您在 NetApp Console 本機部署中設定的 Proxy 傳送雲端流量。支援需要登入或無需登入的明確 Proxy，以及使用您的 CA 憑證檢查 TLS 流量的明確 Proxy。不支援透明 Proxy。
+* *ONTAP NFS Volume 上的索引目錄*：現在，您可以將 ONTAP Volumes Search & Restore 所使用的索引目錄儲存在您選擇的 ONTAP NFS Volume 上，而不是儲存在 NetApp Console 本機部署叢集的本機儲存設備上。
+
+
+在 NetApp Console 本機部署中，不支援將 Google Cloud Storage 作為備份目標。
+
+有關 NetApp Console 本地部署的詳細資訊，請參閱 https://docs.netapp.com/us-en/console-local/["NetApp Console 本機部署文件"^]。
+
+
+
+[[kubernetes-workloads-enhancement]]
+=== Kubernetes 工作負載增強
+
+在此版本中，NetApp Backup and Recovery 針對 Kubernetes 工作負載引進了下列增強功能：
+
+* *正式版支援隔離資源*：如果在 NetApp Console 本機部署中執行 NetApp Backup and Recovery，您可以發現、保護和還原隔離的 Kubernetes 資源。此功能已結束預覽階段，現已於此版本正式提供。
+
+
+有關保護 Kubernetes 工作負載的詳細資訊，請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["了解如何使用 NetApp Backup and Recovery 保護 Kubernetes 工作負載"^]。

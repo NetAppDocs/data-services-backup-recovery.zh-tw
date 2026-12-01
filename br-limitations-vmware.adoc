@@ -14,12 +14,26 @@ summary: 在保護虛擬機器之前，請審查 NetApp Backup and Recovery 中 
 
 
 [role="lead"]
-在使用 NetApp Backup and Recovery 處理 VMware 工作負載之前，請先查看這些限制。
+在保護虛擬機器之前，請先了解 NetApp Backup and Recovery 針對 VMware 工作負載不支援的操作與組態。
 
-NetApp Backup and Recovery 不支援對 VMware 工作負載執行下列操作：
+NetApp Backup and Recovery 不支援下列針對 VMware 工作負載的動作與組態：
 
-* 在 NetApp Console 本機部署的備份與還原預覽版本中，僅支援將備份至物件儲存的 ONTAP S3 和 StorageGRID 目標。此預覽版本不支援備份歸檔。
 * vVol 支持
 * 電子郵件集成
 * 基於角色的存取控制 (RBAC) 支持
+* S3 相容物件儲存設備
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== NetApp Console 本機部署中的物件儲存限制
+
+在 NetApp Console 本機部署中，您可以將工作負載備份到 Amazon S3、Azure Blob 儲存設備、StorageGRID、ONTAP S3 和與 S3 相容的物件儲存。適用下列物件儲存限制：
+
+* 不支援將 Google Cloud Storage 用作備份目標。
+* S3 相容物件儲存僅支援 ONTAP Volume 和 Kubernetes 工作負載。
+* DataLock 與歸檔不支援用於備份至 S3 相容的物件儲存。
+* 對於與 S3 相容的物件儲存，備份與恢復會建立儲存桶。您無法使用現有的儲存桶或設定儲存桶層級的加密選項。
+* MetroCluster 組態不支援與 S3 相容的物件儲存。
 

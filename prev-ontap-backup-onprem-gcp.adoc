@@ -17,10 +17,10 @@ summary: 使用 NetApp Backup and Recovery 將內部部署 ONTAP Volume 資料�
 使用 NetApp Backup and Recovery 將 Volume 資料從內部部署 ONTAP 系統備份至 Google Cloud Storage 和次要儲存設備系統。準備您的環境，然後啟動備份。
 
 
+NOTE: NetApp Console 本機部署不支援 Google Cloud Storage 作為備份目標。本頁步驟僅適用於 NetApp Console。
+
+
 NOTE: 「本地ONTAP系統」包括FAS、 AFF和ONTAP Select系統。
-
-
-NOTE: 若要切換至NetApp Backup and Recovery工作負載，請參閱link:br-start-switch-ui.html["切換到不同的NetApp Backup and Recovery工作負載"]。
 
 
 
@@ -88,7 +88,7 @@ image:diagram_cloud_backup_onprem_gcp_private.png["此圖表展示了NetApp Back
 [[verify-or-add-permissions-to-the-console-agent]]
 === 驗證或新增控制台代理的權限
 
-要使用NetApp Backup and Recovery的「搜尋和復原」功能，您需要在控制台代理的角色中擁有特定權限，以便它可以存取 Google Cloud BigQuery 服務。查看以下權限，如果需要修改策略，請依照下列步驟操作。
+若要使用 NetApp Backup and Recovery 的「搜尋與還原」功能，您需要為 Console 代理程式角色授予特定權限，以便其能夠存取 Google Cloud BigQuery 服務。請查看以下權限，如果需要修改原則，請依照步驟操作。
 
 .步驟
 . 在 https://console.cloud.google.com["Google 雲端控制台"^]，轉到*角色*頁面。
@@ -124,7 +124,7 @@ bigquery.tables.create
 ** 對於NetApp Backup and RecoveryBYOL 許可，您需要NetApp提供的序號，以便您在許可證的有效期限和容量內使用該服務。link:br-start-licensing.html["了解如何管理您的 BYOL 許可證"]。
 
 
-* 您需要向 Google 訂閱用於儲存備份的物件儲存空間。
+* 您需要 Google 訂閱，以取得備份所在的物件儲存空間。
 
 
 *支援地區*
@@ -188,7 +188,7 @@ https://docs.netapp.com/us-en/ontap/data-protection/compatible-ontap-versions-sn
 * 對於級聯備份架構，請在_輔助_系統上設定下列設定。
 
 
-需滿足以下ONTAP集群網路需求：
+ONTAP 叢集必須符合下列連網需求：
 
 * ONTAP叢集透過連接埠 443 啟動從叢集間 LIF 到 Google Cloud Storage 的 HTTPS 連接，以進行備份和還原作業。
 +
@@ -197,7 +197,7 @@ ONTAP 從物件儲存讀取和寫入資料。物件儲存從不主動發起連�
 * ONTAP需要從控制台代理到叢集管理 LIF 的入站連線。控制台代理可以駐留在 Google Cloud Platform VPC 中。
 * 每個託管要備份的磁碟區的ONTAP節點上都需要一個叢集間 LIF。  LIF 必須與ONTAP用於連接物件儲存的 _IPspace_ 相關聯。 https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["了解有關 IP 空間的更多信息"^] 。
 +
-當您設定NetApp Backup and Recovery時，系統會提示您輸入要使用的 IP 空間。您應該選擇與每個 LIF 關聯的 IP 空間。這可能是「預設」 IP 空間或您建立的自訂 IP 空間。
+設定 NetApp Backup and Recovery 時，系統會提示您選擇要使用的 IPspace。請選擇每個 LIF 關聯的 IPspace。這可能是「預設」IPspace 或您建立的自訂 IPspace。
 
 * 節點的叢集間 LIF 可以存取物件存放區。
 * 已為磁碟區所在的儲存虛擬機器設定 DNS 伺服器。了解如何 https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["為 SVM 配置 DNS 服務"^]。

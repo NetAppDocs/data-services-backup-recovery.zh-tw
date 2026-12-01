@@ -91,7 +91,6 @@ link:br-start-enable.html#enable-backup-and-recovery-in-netapp-console["啟用�
 要準備在 NetApp Console 本機部署上使用 NetApp Backup and Recovery，您必須：
 
 * 完成初始 NetApp Console 本機部署設定
-* 註冊參加預覽版申請
 * 至少新增一個儲存系統
 * 啟用備份與還原
 * 授予使用者存取資源的權限
@@ -111,17 +110,12 @@ https://docs.netapp.com/us-en/console-local/task-quick-start-console-setup.html[
 
 
 
-==== 註冊參加 NetApp Backup and Recovery 預覽版註冊
-
-在 NetApp Console 本機部署上註冊 NetApp Backup and Recovery 預覽版：
-
-https://forms.cloud.microsoft/pages/responsepage.aspx?id=oBEJS5uSFUeUS8A3RRZbOmNJwiQYiM5EhCH6-tDLH1hUMzBMVUY4Vk5DNDlRRzlKV1dORUlKQkUwNS4u&route=shorturl["填寫預覽報名表"^]
-
-
-
 ==== 新增儲存系統
 
 在 Backup and Recovery 中保護工作負載之前，您需要將 ONTAP 儲存系統新增至 Console。
+
+
+NOTE: NetApp Console 本機部署僅支援內部部署 ONTAP 系統（FAS、AFF 和 ONTAP Select）。不支援 Cloud Volumes ONTAP、Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes 系統。
 
 https://docs.netapp.com/us-en/console-local/task-add-systems.html["在 NetApp Console 本地部署中新增儲存設備"^]
 
@@ -149,6 +143,9 @@ link:br-start-enable.html#enable-backup-and-recovery-in-netapp-console-local-dep
 == 物件儲存備份的要求
 
 若要使用物件儲存作為備份目標，您需要擁有 AWS S3、Google Cloud Storage、Azure Blob 儲存設備、StorageGRID 或 ONTAP 的帳戶，並設定對應的存取權限。
+
+
+NOTE: NetApp Console 本地部署不支援 Google Cloud Storage 作為備份目標。
 
 
 
@@ -215,7 +212,7 @@ Microsoft Windows 有關受支援版本的最新信息，請參閱 https://imt.n
 需要 SnapCenter Server 5.0 版或更新版本，才能將現有資料從 SnapCenter 匯入 NetApp Backup and Recovery。
 
 
-NOTE: 如果您已經擁有SnapCenter，請先檢查以確保在從SnapCenter匯入之前已滿足先決條件。看link:concept-start-prereq-snapcenter-import.html["從SnapCenter匯入資源的先決條件"]。
+NOTE: 如果您已經擁有 SnapCenter，請在從 SnapCenter 匯入之前，確認您符合先決條件。請參閱 link:concept-start-prereq-snapcenter-import.html["從SnapCenter匯入資源的先決條件"]。
 
 
 

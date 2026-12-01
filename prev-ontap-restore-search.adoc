@@ -95,7 +95,7 @@ link:prev-reference-aws-archive-storage-tiers.html["了解有關從 AWS 檔案�
 [[search-restore-prerequisites]]
 == 搜尋與恢復的先決條件
 
-在啟用搜尋和復原功能前，請確保您的環境符合以下要求：
+在啟用 Search & Restore 之前，請確認您的環境符合這些要求：
 
 * 集群要求：
 +
@@ -105,6 +105,7 @@ link:prev-reference-aws-archive-storage-tiers.html["了解有關從 AWS 檔案�
 
 
 * NetApp建議在控制台代理上掛載單獨的捲，以提高搜尋和復原的彈性。有關說明，請參閱<<mount-volume-steps,掛載磁碟區以重新索引目錄>>。
+* 在 NetApp Console 本機部署中，您必須提供一個 ONTAP NFS Volume 來儲存索引目錄。如需需求與步驟，請參閱 <<enable-the-indexed-catalog-in-netapp-console-local-deployment,在 NetApp Console 本機部署中啟用索引目錄>>。
 
 
 
@@ -144,7 +145,7 @@ link:prev-reference-aws-archive-storage-tiers.html["了解有關從 AWS 檔案�
 
 * StorageGRID和ONTAP S3 需求：
 +
-根據您的配置，有兩種方法可以實現“搜尋和還原”：
+根據您的組態，Search & Restore 有兩種實作方式：
 
 +
 ** 如果您的帳戶中沒有雲端提供者憑證，則索引目錄資訊將儲存在控制台代理程式上。
@@ -201,15 +202,18 @@ image:diagram_search_restore_vol_file.png["此圖顯示了使用「搜尋和還�
 
 索引目錄支援以下功能：
 
-* 3分鐘內即可實現全球搜尋效率
+* 不到三分鐘即可實現全域搜尋效率
 * 最多 50 億個文件
 * 每個集群最多 5000 個卷
 * 每個磁碟區最多 10 萬個快照
-* 基線索引的最長時間少於 7 天。實際時間將根據您的環境而有所不同。
+* 基線索引的最長耗時不到七天。實際耗時將根據您的環境而有所不同。
 
 
 .啟用系統索引的步驟：
 如果您的系統已啟用索引，請前往下一部分以還原您的資料。
+
+
+NOTE: 這些步驟適用於具有 Console 代理程式的 NetApp Console。在 NetApp Console 本機部署中，請參閱 <<enable-the-indexed-catalog-in-netapp-console-local-deployment,在 NetApp Console 本機部署中啟用索引目錄>>。
 
 首先，裝載一個分隔的 Volume 來存放目錄檔案。這有助於防止快照目錄檔案過大時導致資料遺失。並非每個叢集都需要這樣做；您可以裝載環境中任何叢集的任意一個 Volume。如果不這樣做，索引可能無法正常運作。
 
@@ -258,7 +262,105 @@ mount 10.192.24.17:/CATALOG_SCALE_234 /opt/application/netapp/cbs
 .結果
 在所有服務都配置完畢並且索引目錄啟動後，系統將顯示為「活動」狀態。
 
-根據系統中捲的大小以及所有 3 個備份位置的備份檔案數量，初始索引過程可能需要長達一個小時。此後，它會每小時透明地更新，並進行增量更改以保持最新狀態。
+根據系統中 Volume 的大小以及三個備份位置中備份檔案的數量，初始索引程序可能需要長達一個小時。之後，它會每小時透通地更新遞增變更，以保持最新狀態。
+
+
+
+[[enable-the-indexed-catalog-in-netapp-console-local-deployment]]
+== 在 NetApp Console 本機部署中啟用索引目錄
+
+在 NetApp Console 本機部署中，索引目錄儲存在您提供的 ONTAP NFS Volume 上。您無法將目錄儲存在 NetApp Console 本機部署叢集的本機磁碟上。提供該 Volume 是一次性工作，也是索引運作的必要條件。
+
+當您為第一個系統啟用索引時，Backup and Recovery 會提示您選取 ONTAP 叢集、儲存 VM、Volume 和 NFS 資料 LIF。NetApp Console 本機部署會透過 NFS 裝載該 Volume，並將目錄儲存在其中。所有啟用索引的系統都會共享同一個 Volume。
+
+.容量需求
+* 選擇一個全新的空 Volume，並僅將其用於索引目錄。請勿選擇已包含其他檔案的 Volume。裝載或取下此類 Volume 大約 30 分鐘後會失敗。如果失敗，請重試。
+* 該 Volume 必須處於線上且讀寫，具有交會路徑，並且至少有 20 GB 的可用空間。快照保留不計入這 20 GB。該 Volume 不能是儲存設備 VM 的根 Volume。
+* 儲存設備 VM 必須具有已啟動且可從 NetApp Console 本地部署叢集連線的 NFS 資料 LIF。
+* 該 Volume 必須允許從 NetApp Console 本機部署叢集進行 NFS 存取。支援 NFS 版本 4.0、4.1 和 4.2。
+* 據估計，100 GB 的空間大約可以容納 10 億個索引檔案。當 Volume 使用率達到 80% 時，索引設定會發出警告。若要增加空間，請在 ONTAP 中擴充 Volume。
+
+
+.ONTAP 中建議的 Volume 設定
+使用這些設定，在 ONTAP System Manager（*儲存設備 > Volume > 新增*）中建立 Volume：
+
+[cols="30,70"]
+|===
+| 設定 | 價值 
+
+
+| 大小 | 至少需要 25 GB 的空間，以便在快照保留後仍有 20 GB 可用。或者，將快照保留設為 0。 
+
+
+| 類型 | 讀取/寫入 
+
+
+| 空間保證 | 無（精簡配置） 
+
+
+| 語言 | `c.utf_8` 
+
+
+| 交會路徑 | 例如， `/<volume_name>` 
+
+
+| 安全風格 | UNIX 
+
+
+| UNIX 權限 | 755 
+
+
+| UNIX 使用者和群組 | 10001 
+
+
+| 匯出原則 | 針對 NetApp Console 本地部署節點 IP 位址或其子網路的一項規則，使用通訊協定 NFS 和 `sys` 以進行唯讀、讀寫及超級使用者存取。將原則指派給 Volume。 
+
+
+| 根 Volume 匯出原則 | 儲存設備 VM 根 Volume 的匯出原則必須允許相同的用戶端讀取存取。 
+|===
+
+TIP: 若要尋找節點 IP 位址，請執行 `kubectl get nodes -o wide`並使用 `INTERNAL-IP`欄。
+
+.步驟
+. 執行下列操作之一：
++
+** 如果沒有系統被索引，請在「復原儀表板」的「搜尋與復原」下，選擇「啟用系統索引」。
+** 如果至少有一個系統已被索引，請在還原儀表板的 _搜尋 & 還原_ 下，選取 *索引設定*。
+
+
+. 出現提示時，選擇用於索引目錄的 ONTAP 叢集、儲存設備 VM、Volume 和 NFS 資料 LIF。
+. 為系統選擇 *啟用索引*。
+
+
+.結果
+NetApp Console 本機部署會裝載 Volume，這大約需要七到九分鐘。啟動索引目錄後，系統會顯示為「Active」。
+
+.須知事項
+* 裝載 Volume 不會複製或移轉檔案。現有目錄資料不會移動到 Volume 上，目錄資料也不會從一個 Volume 移動到另一個 Volume。若要保留現有目錄，請在啟用索引之前將檔案複製到 Volume 上。複製的檔案必須屬於使用者 ID 10001，即執行目錄的非根目錄使用者。
+* 如果您在 ONTAP 中擴充 Volume，Backup and Recovery 不會顯示新的大小，直到您取下並重新裝載該 Volume。當 ONTAP Volume 擴充時，持續性 Volume 不會自行擴充。
+* 您可以稍後取下該 Volume。取下操作會關閉所有系統的索引。ONTAP Volume 及其資料不會被刪除。
+
+
+
+CAUTION: 請勿停用索引。停用索引可能會毀損目錄檔案。
+
+
+
+[[unmount-the-catalog-volume]]
+=== 取下目錄 Volume
+
+如果需要停止使用目錄 Volume，可以將其取下。
+
+.步驟
+. 在「還原儀表板」的「搜尋與還原」下，選擇「索引設定」。
+. 在 *索引目錄儲存設備* 下，選擇 *取下目錄 Volume*。
+. 輸入  `YES` 以確認。
+
+
+.結果
+取下大約需要三到五分鐘。所有系統的索引功能都已關閉，目錄不再使用該 Volume。不會從該 Volume 複製回任何內容，ONTAP Volume 及其資料也不會被刪除。若要再次使用索引，請選擇 *啟用索引* 並選擇一個 Volume。
+
+在裝載 Volume、啟用索引或重新索引執行時，無法取下 Volume。
 
 
 

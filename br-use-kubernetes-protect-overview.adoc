@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-kubernetes-protect-overview.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: 將 Kubernetes 應用程式和應用程式資料從內部部署 ONTAP 系統保護至 Amazon Web Services、Microsoft Azure、Google Cloud Platform 和 StorageGRID。 
+summary: 使用 NetApp Backup and Recovery 探索、管理與保護 Kubernetes 叢集和應用程式，並了解架構、優勢和可用任務。 
 ---
 = 使用 NetApp Backup and Recovery 的 Kubernetes 保護工作流程
 :hardbreaks:

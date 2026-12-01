@@ -1,0 +1,12 @@
+= 
+:allow-uri-read: 
+
+
+在 NetApp Console 本機部署中，您可以將工作負載備份到 Amazon S3、Azure Blob 儲存設備、StorageGRID、ONTAP S3 和與 S3 相容的物件儲存。適用下列物件儲存限制：
+
+* 不支援將 Google Cloud Storage 用作備份目標。
+* S3 相容物件儲存僅支援 ONTAP Volume 和 Kubernetes 工作負載。
+* DataLock 與歸檔不支援用於備份至 S3 相容的物件儲存。
+* 對於與 S3 相容的物件儲存，備份與恢復會建立儲存桶。您無法使用現有的儲存桶或設定儲存桶層級的加密選項。
+* MetroCluster 組態不支援與 S3 相容的物件儲存。
+

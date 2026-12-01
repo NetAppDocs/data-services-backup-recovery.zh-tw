@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-sources-destinations.html 
 keywords: supported systems, supported regions, backup destinations, restore destinations, backup sources, secondary system, object storage, Amazon S3, Azure Blob, Google Cloud Storage, StorageGRID, ONTAP S3, Amazon FSx for NetApp ONTAP, Google Cloud NetApp Volumes Flex 
-summary: NetApp Backup and Recovery 支援跨各種來源系統、二線系統和物件儲存目的地備份和還原資料。 
+summary: 尋找 NetApp Backup and Recovery 中備份與恢復作業所支援的來源系統、次要系統、物件儲存目的地與還原目的地。 
 ---
 = NetApp Backup and Recovery 中支援的備份與恢復目的地
 :hardbreaks:
@@ -96,6 +96,16 @@ NOTE: 目前，Wasabi 是唯一獲得認證的 S3 相容物件儲存提供者。
 
 NOTE: 文中提到的「內部部署 ONTAP 系統」包括 FAS、AFF 和 ONTAP Select 系統。
 
+[NOTE]
+====
+關於 NetApp Console 本機部署中支援的來源、次要與目的地物件儲存的注意事項：
+
+* NetApp Console 本機部署僅支援內部部署 ONTAP 系統作為來源和次要系統。不支援 Cloud Volumes ONTAP、Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes 系統。
+* Google Cloud Storage 不支援作為備份目的地。支援 Amazon S3、Azure Blob、StorageGRID、ONTAP S3 及與 S3 相容的儲存設備。
+* S3 相容儲存設備僅支援 ONTAP Volume 和 Kubernetes 工作負載。
+
+
+====
 
 
 [[supported-restore-destinations]]
@@ -162,7 +172,7 @@ NOTE: 目前，Wasabi 是唯一獲得認證的 S3 相容物件儲存提供者。
 | 本地ONTAP系統 
 
 
-| 相容 S3 的物件儲存（僅限 ONTAP Volume） | 本地ONTAP系統 | 本地ONTAP系統 
+| 相容於 S3 的物件儲存（僅限 ONTAP Volume 和 Kubernetes 工作負載） | 本地ONTAP系統 | 本地ONTAP系統 
 |===
 這些限制適用於還原：
 
@@ -174,3 +184,6 @@ NOTE: 目前，Wasabi 是唯一獲得認證的 S3 相容物件儲存提供者。
 
 
 NOTE: 文中提到的「內部部署 ONTAP 系統」包括 FAS、AFF 和 ONTAP Select 系統。
+
+
+NOTE: 在 NetApp Console 本機部署中，您只能還原至內部部署 ONTAP 系統。不支援 Cloud Volumes ONTAP、Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes 系統，且無法從 Google Cloud Storage 還原。
