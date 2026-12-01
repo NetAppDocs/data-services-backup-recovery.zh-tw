@@ -5722,7 +5722,6 @@
   <block id="6a7f754508a8fb3edc36ceea8e5e0f16" category="paragraph">使用這些連結從您的雲端供應商市場訂閱 NetApp Backup and Recovery 的 PAYGO 合約：</block>
   <block id="3dcc2cff1325fa45f3613070f1f47a6e" category="list-text">AWS：<block ref="7d77183d47fc238159401936ca96f618" category="inline-link-rx"></block>。</block>
   <block id="7945b9fc604677278d548a3a38504fec" category="list-text">Azure：<block ref="f0627eda93081ce953d010046cf8afbf" category="inline-link-rx"></block>。</block>
-  <block id="08180337150969aadc51bb456b5663e8" category="paragraph">超出物件儲存保護的授權容量將觸發 PAYGO 費率。如果沒有 PAYGO 訂閱，您將無法建立新的物件儲存備份，但仍可還原現有備份，只是沒有服務保證。本機快照和複寫到 ONTAP 次要儲存設備的操作不受影響。請在授權到期前續訂，因為過期的授權會阻止建立新的物件儲存備份並中斷服務。</block>
   <block id="f50493384a5f82c0fac4229971f740de" category="list-text">您無法建立保護至物件儲存的新備份策略，也無法將物件儲存保護擴充至其他工作負載和資料儲存。</block>
   <block id="703fc342d19d078ecce4313d081687fe" category="list-text">您仍然可以建立和管理不使用物件儲存的策略，例如本機快照和複寫到 ONTAP 次要儲存設備的策略。</block>
   <block id="6f670a73ee49a6dfcf21622bd5479b42" category="list-text">建立和修改保護至物件儲存的備份原則，包括資料庫、虛擬機器和 Kubernetes 工作負載的應用程式一致性備份原則。</block>
@@ -6532,4 +6531,12 @@
   <block id="5d4fdb9c414ef0c6e2850e812741b1ca" category="summary">依版本日期查看 NetApp Backup and Recovery 的新功能、增強功能和修復。</block>
   <block id="ec6d9e81bff17ab38a80d5f456223f4a" category="section-title">2026 年 12 月 01 日</block>
   <block id="002e74123ace499e5181ca250c11455e" category="sidebar">Kubernetes 工作負載的已知限制</block>
+  <block id="423272bd14b7307851f576456d499302" category="paragraph">超出您授權的物件儲存保護容量將觸發 PAYGO 費率。後續情況取決於您的授權類型：</block>
+  <block id="71a22a374b404a87adc270ca9983d4b9" category="list-text">*自帶授權（BYOL）並採用按需付費（PAYGO）訂閱*：備份和還原作業將持續進行，不會中斷。超出 BYOL 授權的容量將透過您的 PAYGO 訂閱收費。例如，如果您擁有 10 TiB 的 BYOL 授權，則超出 10 TiB 的所有容量均按 PAYGO 費率收費。</block>
+  <block id="ec115cd8daa64b12cf52fc5ea4996705" category="list-text">*無 PAYGO 訂閱的 BYOL*：您無法建立新的備份至物件儲存，不過您仍可還原現有備份，只是沒有服務保證。</block>
+  <block id="eafc763e6bc52af96035a3a96ba7d07c" category="list-text">*PAYGO 訂閱*：沒有超出授權容量的限制。您只需按小時為備份到物件儲存的資料付費。</block>
+  <block id="471b6bd0b9d08495b079d5c895ae82de" category="paragraph">本機快照和複寫到 ONTAP 次要儲存設備的操作不受影響。請在授權到期前續訂，因為過期的授權會阻止建立新的物件儲存備份並中斷服務。</block>
+  <block id="5843de4f6940da18327285ce4753bacd" category="paragraph">當您的自帶授權（BYOL）到期時，發生的情況取決於您是否同時擁有按需付費（PAYGO）訂閱：</block>
+  <block id="a6ff3a7bdb0c46eb0d2ac6510c62b3fb" category="list-text">*採用 PAYGO 訂閱*：物件儲存保護會繼續進行，服務不會中斷，且您保護的容量將以 PAYGO 費率計費。</block>
+  <block id="e5ea4919b8d9fba04f0f1e3789bd742d" category="list-text">*沒有 PAYGO 訂閱*：服務中斷。請參考以下清單，了解哪些功能繼續運作，哪些功能停止。</block>
 </blocks>
