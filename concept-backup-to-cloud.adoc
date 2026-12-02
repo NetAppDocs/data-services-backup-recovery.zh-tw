@@ -69,7 +69,7 @@ NetApp Backup and Recovery 透過本機快照、複寫和物件儲存備份來�
 ** 參考link:br-use-hyperv-protect-overview.html["保護 Hyper-V 工作負載"]。
 
 
-* *Oracle Database 工作負載（預覽）*：
+* *Oracle Database 工作負載*：
 +
 ** 備份和還原資料庫和日誌
 ** 使用保護組管理備份任務
@@ -189,7 +189,7 @@ NetApp Backup and Recovery可保護下列類型的工作負載：
 * VMware 虛擬機器與資料儲存區
 * KVM 工作負載
 * Hyper-V 工作負載
-* Oracle 資料庫工作負載（預覽版）
+* Oracle Database 工作負載
 * Kubernetes 工作負載
 
 
