@@ -172,6 +172,9 @@ NetApp Backup and Recovery提供免費試用版，讓您在限定時間內無需
 
 
 
+
+NOTE: Cloud Volumes ONTAP 支援 AWS Marketplace 中的 link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html#subscribe-to-the-standalone-cloud-volumes-ontap-offering-in-aws-marketplace["獨立式列表"]。透過此授權，您可以以隨用隨付（PAYGO）或六個月或十二個月的固定期限進行訂閱。如需詳細資訊，請參閱 link:br-start-licensing.html["設定授權"]。
+
 當您使用 Google Cloud Platform 時，請向NetApp申請私有報價，並在 Google Cloud Marketplace 啟用時選擇您的套餐。
 
 link:br-start-licensing.html["了解如何設定許可證"]。

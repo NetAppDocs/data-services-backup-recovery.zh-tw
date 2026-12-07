@@ -88,7 +88,14 @@ https://docs.netapp.com/us-en/console-licenses-subscriptions/task-manage-data-se
 
 * 年度合約在各市場均以私人優惠形式提供。
 * 年度合約可讓您備份 Cloud Volumes ONTAP 資料和內部部署 ONTAP 資料。
-* 您可以從市場頁面註冊年度合約。從市場頁面設定您的訂閱，然後將訂閱與您的 https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["AWS"^]、 https://docs.netapp.com/us-en/console-setup-admin/task-adding-azure-accounts.html#subscribe["Azure"^] 或 GCP 憑證建立關聯。請注意，您也需要使用此年度合約訂閱來支付 Cloud Volumes ONTAP 系統的費用，因為在主控台中，您只能將一個作用中的訂閱指派給您的 AWS 憑證。
+* 您可以從市場頁面註冊年度合約。從市場頁面設定您的訂閱，然後將訂閱與您的 https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["AWS"^]、 https://docs.netapp.com/us-en/console-setup-admin/task-adding-azure-accounts.html#subscribe["Azure"^] 或 GCP 憑證建立關聯。
++
+** 如果您透過 link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html["AWS Marketplace 中的獨立式列表"] 部署 Cloud Volumes ONTAP，則可以將該授權單獨用於訂閱。您必須將獨立式授權從專業版計畫轉換為基礎版計畫。如需詳細資訊，請參閱 link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-licensing-charging.html#essentials-packages["Essentials 套件"^]。
++
+如果您不使用獨立式列表，則必須使用此年度合約訂閱支付 Cloud Volumes ONTAP 系統的費用。如果沒有獨立式列表，您只能在主控台中為您的 AWS 憑證指派一個作用中的訂閱。
+
+
+
 * 如果您購買「CVO Professional」方案，它將包含已授權 Cloud Volumes ONTAP 系統的無限備份，且這些備份不計入授權容量。此方案不支援備份內部部署 ONTAP 資料或透過 Freemium 或 Essentials 方案授權的 Cloud Volumes ONTAP 系統；僅支援透過 Professional 方案授權的 Cloud Volumes ONTAP 系統。
 +
 請參閱 https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/concept-licensing.html["Cloud Volumes ONTAP授權主題"^]以了解有關此授權選項的更多資訊。

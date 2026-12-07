@@ -566,7 +566,6 @@
   <block id="c04e9a5a6565b2a7f08b4191d93602f6" category="inline-link">了解有關這些基於容量的許可證包的更多信息</block>
   <block id="015af6eddd6b75dc43fff454de1ee680" category="paragraph"><block ref="4167d6981fc6619a0d8f5d6e353e481b" category="inline-link-rx"></block>。</block>
   <block id="14c403304e8650321be08c9edd75c486" category="inline-link">前往NetApp Intelligent Services市場了解定價詳情</block>
-  <block id="2351127acb653fd60dafc73c8efcb79d" category="inline-link">AWS Marketplace 頁面</block>
   <block id="54b98a81c2ba2da3e9c721b03a4585b5" category="inline-link">將訂閱與您的 AWS 憑證關聯</block>
   <block id="5f0364e373bcb99c02ad1b8359683908" category="inline-link">Cloud Volumes ONTAP授權主題</block>
   <block id="053b4884f108724f51751445f3fa132f" category="inline-link">了解如何新增許可證</block>
@@ -1408,7 +1407,6 @@
   <block id="9433d8064a183eecdc4dfa1b31b38834" category="section-title">驗證許可證要求</block>
   <block id="24790c42b1bf37869b41a6aa20ddf5c6" category="inline-link">訂閱此NetApp Console</block>
   <block id="64289779bebaf8cc0ce33b611eb6a757" category="paragraph">對於NetApp Backup and Recovery PAYGO 許可，可在 AWS Marketplace 中訂閱控制台，從而支援部署Cloud Volumes ONTAP和NetApp Backup and Recovery。你需要<block ref="a350aeb54c129136f3cb09a489609ed9" category="inline-link-rx"></block>在啟用NetApp Backup and Recovery之前。  NetApp Backup and Recovery的計費透過此訂閱完成。</block>
-  <block id="f062c8a9e747e29a4defb17fc9dcb980" category="paragraph">對於允許您備份Cloud Volumes ONTAP資料和本地ONTAP資料的年度合同，您需要從<block ref="85c21eb306ec4bcbda7252ca6117fc5c" category="inline-link-rx"></block>進而<block ref="66edb03f721d828b96c57a65a5d56212" category="inline-link-rx"></block>。</block>
   <block id="ac311923d7cae9a2261e1a28ccabceeb" category="inline-link-macro">了解如何管理您的 BYOL 許可證</block>
   <block id="6d7779c55865d1ee0506bf917a25e1a1" category="paragraph">對於NetApp Backup and RecoveryBYOL 許可，您需要NetApp提供的序號，以便您在許可證的有效期限和容量內使用該服務。<block ref="706a4c6b2a498be3949e082e6d4f63b6" category="inline-link-macro-rx"></block>。當控制台代理程式和Cloud Volumes ONTAP系統部署在暗站時，您必須使用 BYOL 授權。</block>
   <block id="03dede9dbf02bb174b558becfaf59f88" category="section-title">準備控制台代理</block>
@@ -5984,7 +5982,6 @@
   <block id="bc51bfda2e7610cae22ddbdc7886c11c" category="list-text">從雲端供應商市場購買年度合約。此選項僅適用於 NetApp Console。</block>
   <block id="38e3b6ba2e12f601ec1a6ae9f709aba8" category="list-text">從雲端供應商市場訂閱隨用隨付 (PAYGO) 授權。此選項僅適用於 NetApp Console。</block>
   <block id="06a064ff4bdcfe862b3eb47c3d8c36dc" category="paragraph">來自 NetApp 的自攜授權提供 1 年、2 年或 3 年的期限。您只需為保護至物件儲存的資料付費，費用是根據備份至物件儲存的來源工作負載的邏輯已用容量（在任何效率提升_之前_）來計算。對於 ONTAP 磁碟區，此容量也稱為前端 TB（FETB）。僅使用本機快照或複寫至 ONTAP 次要儲存設備進行保護的資料，不會計入您的授權容量。</block>
-  <block id="13cf035f36e1255397ec94cee9909f1a" category="list-text">您可以從市場頁面註冊年度合約。從市場頁面設定您的訂閱，然後將訂閱與您的<block ref="27ae98f2c176396a8d2e3220ca89cfda" category="inline-link-rx"></block>、<block ref="35143aefa2eebeb6c38d75fe43736264" category="inline-link-rx"></block> 或 GCP 憑證建立關聯。請注意，您也需要使用此年度合約訂閱來支付 Cloud Volumes ONTAP 系統的費用，因為在主控台中，您只能將一個作用中的訂閱指派給您的 AWS 憑證。</block>
   <block id="9f0c29444b852668fe049b40115cdc19" category="summary">透過 NetApp Console 或 Console 本機部署登入 NetApp Backup and Recovery，然後探索與管理 VMware、KVM、Oracle 和 Kubernetes 等工作負載。</block>
   <block id="af5b92864ee19a6046f44a4dcbeff412" category="summary">為 NetApp Backup and Recovery 設定備份目的地並設定 S3 權限。</block>
   <block id="5b0f91c8c1044fb8beeec5b242cbb8f4" category="doc">設定 NetApp 備份與還原的備份目的地</block>
@@ -6538,4 +6535,16 @@
   <block id="808660b0b4a334db2719398df8b4393e" category="list-text">選擇 Backup and Recovery 應使用哪個位置來裝載恢復點。不支援從物件存放區裝載。</block>
   <block id="4f5a36592b79c5a274f1c98a0058ff9b" category="list-text">*Oracle Database 工作負載*：</block>
   <block id="074fcb15db6c0ac8d8845d884bd99f2b" category="list-text">Oracle Database 工作負載</block>
+  <block id="68cc6bb1a2bf7f6c688ff5cc85a59454" category="list-text">您可以從市場頁面註冊年度合約。從市場頁面設定您的訂閱，然後將訂閱與您的<block ref="27ae98f2c176396a8d2e3220ca89cfda" category="inline-link-rx"></block>、<block ref="35143aefa2eebeb6c38d75fe43736264" category="inline-link-rx"></block> 或 GCP 憑證建立關聯。</block>
+  <block id="bc9cd2b65fe67eefd53289a613187a03" category="inline-link-macro">AWS Marketplace 中的獨立式列表</block>
+  <block id="d78465374b1f7f89632c372083bbbc62" category="inline-link-macro">Essentials 套件</block>
+  <block id="04e25fc3137b765fc3ffb26f59ca3de2" category="list-text">如果您透過 <block ref="b4fbd4fcfb9366a7fca23eaabc01d1c7" category="inline-link-macro-rx"></block> 部署 Cloud Volumes ONTAP，則可以將該授權單獨用於訂閱。您必須將獨立式授權從專業版計畫轉換為基礎版計畫。如需詳細資訊，請參閱 <block ref="8942c1958561671fa1b434c1aa6bf78d" category="inline-link-macro-rx"></block>。</block>
+  <block id="40cbbd6ccb4704622b53425644552137" category="paragraph">如果您不使用獨立式列表，則必須使用此年度合約訂閱支付 Cloud Volumes ONTAP 系統的費用。如果沒有獨立式列表，您只能在主控台中為您的 AWS 憑證指派一個作用中的訂閱。</block>
+  <block id="d82596e557e6f79eb7fded81a0a1e281" category="inline-link-macro">獨立式列表</block>
+  <block id="32a3167fa01a3d16e45f82df368aa8fb" category="inline-link-macro">設定授權</block>
+  <block id="70ece6d6265a7946a52e4be23f0334c8" category="admonition">Cloud Volumes ONTAP 支援 AWS Marketplace 中的 <block ref="625e920e24dc8ffaf4ae8c2074024c6a" category="inline-link-macro-rx"></block>。透過此授權，您可以以隨用隨付（PAYGO）或六個月或十二個月的固定期限進行訂閱。如需詳細資訊，請參閱 <block ref="f7c95bab2fcaf0f6ef351815aa7a9d1c" category="inline-link-macro-rx"></block>。</block>
+  <block id="9035bcb91bc5363734dafd0555dc12cd" category="paragraph">NetApp 提供兩種 AWS Marketplace 部署選項，您可以在其中備份 Cloud Volumes ONTAP 資料和內部部署資料：</block>
+  <block id="e3a0aa42940e13da105dce48d1f75d1f" category="list-text">如果您透過 <block ref="b4fbd4fcfb9366a7fca23eaabc01d1c7" category="inline-link-macro-rx"></block> 部署 Cloud Volumes ONTAP，則可以將該授權單獨用於訂閱。若要使用兩個授權，您必須將獨立式授權從 Professional 方案轉換為 Essentials 方案。</block>
+  <block id="77d4801aa37b322c28e9561c542fe147" category="inline-link-macro">NetApp Intelligent Services 列表</block>
+  <block id="1fbefc370178367e468a62fb56283091" category="list-text">如果您使用 <block ref="33a71e2a13168ffc03b0a673eeef17e3" category="inline-link-macro-rx"></block>，請透過該清單訂閱，然後<block ref="66edb03f721d828b96c57a65a5d56212" category="inline-link-rx"></block>。使用此選項，您的 AWS 憑證只能關聯一個授權。</block>
 </blocks>

@@ -48,7 +48,11 @@ NOTE: 如果您使用私有 VPC 端點進行備份或還原資料傳輸，則其
 
 對於NetApp Backup and Recovery PAYGO 許可，可在 AWS Marketplace 中訂閱控制台，從而支援部署Cloud Volumes ONTAP和NetApp Backup and Recovery。你需要 https://aws.amazon.com/marketplace/pp/prodview-oorxakq6lq7m4?sr=0-8&ref_=beagle&applicationId=AWSMPContessa["訂閱此NetApp Console"^]在啟用NetApp Backup and Recovery之前。  NetApp Backup and Recovery的計費透過此訂閱完成。
 
-對於允許您備份Cloud Volumes ONTAP資料和本地ONTAP資料的年度合同，您需要從 https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri["AWS Marketplace 頁面"^]進而 https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["將訂閱與您的 AWS 憑證關聯"^]。
+NetApp 提供兩種 AWS Marketplace 部署選項，您可以在其中備份 Cloud Volumes ONTAP 資料和內部部署資料：
+
+* 如果您透過 link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html["AWS Marketplace 中的獨立式列表"] 部署 Cloud Volumes ONTAP，則可以將該授權單獨用於訂閱。若要使用兩個授權，您必須將獨立式授權從 Professional 方案轉換為 Essentials 方案。
+* 如果您使用 link:https://aws.amazon.com/marketplace/pp/prodview-q7dg6zwszplri["NetApp Intelligent Services 列表"^]，請透過該清單訂閱，然後 https://docs.netapp.com/us-en/console-setup-admin/task-adding-aws-accounts.html["將訂閱與您的 AWS 憑證關聯"^]。使用此選項，您的 AWS 憑證只能關聯一個授權。
+
 
 對於可讓您將 Cloud Volumes ONTAP 和 NetApp Backup and Recovery 套裝組合的年度合約，您必須在建立 Cloud Volumes ONTAP 系統時設定年度合約。此選項無法讓您備份內部部署資料。
 
