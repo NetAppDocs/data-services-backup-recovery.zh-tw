@@ -1,0 +1,177 @@
+---
+sidebar: sidebar 
+permalink: br-use-vmware-migrate-scv.html 
+keywords: SnapCenter Plug-in for VMware, SCV, migrate, migration, vCenter, VMware, resource groups, protection groups, Backup and Recovery, local deployment 
+summary: 將 VMware 工作負載的保護從 SnapCenter Plug-in for VMware vSphere 移轉至 NetApp Backup and Recovery（位於 NetApp Console 或 NetApp Console 本機部署中）。 
+---
+= 從 SnapCenter VMware 外掛移轉至 NetApp Backup and Recovery
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+將 VMware 資料儲存與虛擬機器的保護從 SnapCenter Plug-in for VMware vSphere 移轉至 NetApp Backup and Recovery，以便您可以從 NetApp Console 或 NetApp Console 本地部署來管理它們。
+
+*必要的 NetApp Console 角色* Backup and Recovery 超級管理員。了解更多link:reference-roles.html["備份和恢復角色和權限"]。
+
+移轉分為兩個部分。首先，您需要匯入 vCenter 和 SnapCenter 外掛的中繼資料，這會將 vCenter 新增為未受管理狀態。接著，您可在 NetApp Backup and Recovery 中管理 vCenter，以移轉其資源。完成移轉後，您需審查已移轉的原則和保護群組，然後恢復保護。
+
+此程序適用於 NetApp Console 和 NetApp Console 本機部署。兩者之間的差異將在步驟中註明。
+
+
+
+[[netapp-console-vs-console-local-deployment]]
+== NetApp Console 與 Console 本地部署
+
+兩種部署模式的匯入和管理順序相同，差異如下：
+
+[cols="25,37,38"]
+|===
+| 主題 | NetApp Console | NetApp Console 本地部署 
+
+
+| NetApp Backup and Recovery 運作的位置 | 在 Console 代理程式和分隔的服務容器上。 | 在單一應用裝置上。虛擬化服務在該應用裝置上一起執行。 
+
+
+| 控制台代理程式選擇 | 您在匯入頁面選擇一個 Console 代理程式。*庫存* 頁面會顯示 *代理程式* 欄。 | 沒有 *代理程式* 欄位，也沒有 *代理程式* 欄。您登入的應用裝置會直接連線至 SnapCenter 外掛。 
+
+
+| 網路連線能力 | 控制台代理程式必須能夠存取 SnapCenter 外掛和 vCenter。 | NetApp Console 本地部署應用裝置必須能夠連線至 SnapCenter 外掛和 vCenter。 
+|===
+
+
+[[what-migrates]]
+== 什麼會移轉
+
+當您管理匯入的 vCenter 時，NetApp Backup and Recovery 會執行下列操作：
+
+* 為 SnapCenter 外掛中的每個資源群組建立一個保護群組。
+* 從 SnapCenter 外掛原則和排程建立 NetApp Backup and Recovery 原則。例如，SnapCenter 外掛中的主要原則會成為本機快照原則。
+* 備份中繼資料將會原樣移轉。備份清單中顯示的備份數量可能多於雲端實際存在的備份數量。雲端保留稍後會移除多餘的項目。只要備份存在於雲端位置，您就可以從雲端還原。
+* 將 SnapCenter 外掛中的資源群組置於維護模式。這會暫停來自該外掛的快照建立與備份傳輸。
+* 建立處於暫停狀態的新原則和保護群組。
+
+
+
+
+[[before-you-begin]]
+== 開始之前
+
+移轉前請先審查要求和限制。
+
+* 將主儲存系統（如果您有使用次要儲存設備系統，也請一併新增）新增至 NetApp Console 或 NetApp Console 本機部署。這可讓 NetApp Backup and Recovery 探索 vCenter 中的資料存放區和 VM。如果在新增儲存系統後立即匯入，匯入可能會失敗。請等待幾分鐘後再進行匯入。請參閱 link:concept-start-prereq-snapcenter-import.html["從SnapCenter匯入資源的先決條件"]。
+* 在 SnapCenter 外掛虛擬應用裝置上啟用 SSH，並驗證您是否可以連線至該裝置。
+* 請準備好以下資訊：
++
+** SnapCenter Plug-in for VMware vSphere 的 IP 位址和連接埠號碼。預設連接埠為 8144，除非您的部署使用不同的連接埠。
+** 您在部署 OVA 時建立的使用者名稱和密碼
+** 外掛 root 使用者的 SSH 密碼
+** vCenter FQDN 或 IP 位址、連接埠號碼、使用者名稱和密碼
+
+
+* 請確保每個要移轉的資源群組都有原則。如果資源群組沒有原則，則移轉將被封鎖。
+* 如果您使用 NetApp Console 本機部署，請確保 NetApp Console 本機部署應用裝置可以透過網路連線至 SnapCenter 外掛與 vCenter。NetApp Console 本機部署不使用 Console 代理程式。
+* 您在移轉前無需升級 SnapCenter 外掛。
+
+
+.限制
+* 一次只能移轉一個 SnapCenter 外掛。如果移轉正在進行中，NetApp Backup and Recovery 會顯示一則訊息。
+* NetApp Backup and Recovery 發現 VMware vCenter，但無法發現 vVols 或 vVols 上的 VM。
+* 資源群組中的資料夾和標籤不會移轉。
+* 前置腳本和後置腳本不會移轉。
+* 不支援移轉儲存系統。
+* 您無法從 NetApp Backup and Recovery 移轉回去。若要返回 SnapCenter 外掛，請在 NetApp Backup and Recovery 中取消保護保護群組，然後在 SnapCenter 外掛中恢復資源群組。
+* 移轉後，隨選作業在 SnapCenter 外掛中仍然可用，但不受支援。
+
+
+
+
+[[import-the-vcenter-and-snapcenter-plug-in-metadata]]
+== 匯入 vCenter 和 SnapCenter 外掛中繼資料
+
+匯入 vCenter 與 SnapCenter 外掛，以便 NetApp Backup and Recovery 可以將 vCenter 新增為非託管。
+
+.步驟
+. 從NetApp Console左側導覽中，選擇 *保護* > *備份和還原*。
+. 選擇 *設定*。
+. 選取 *從 SnapCenter 匯入* > *從 SnapCenter 匯入*。
+. 在 *匯入自* 欄位中，選擇 *SnapCenter VMware 外掛（SCV）*。
+. 輸入 SnapCenter Plug-in for VMware 主機認證資料：
++
+** *IP 位址*：輸入 SnapCenter Plug-in for VMware vSphere 的 IP 位址。
+** *連接埠號碼*：輸入外掛的連接埠號碼。
+** *使用者名稱*和*密碼*：輸入您在 OVA 部署期間建立的使用者名稱和密碼。
+** *SSH 密碼*：輸入 root 使用者的 SSH 密碼。
+** *代理程式*：選擇與外掛一起使用的 Console 代理程式。此欄位僅適用於 NetApp Console。NetApp Console 本機部署不使用 Console 代理程式。
+
+
+. 請輸入 VMware vCenter 認證資料：
++
+** *現有認證資料*：選擇您已新增的認證資料名稱。
+** *新增認證資料*：輸入認證資料名稱、vCenter IP 位址或主機名稱、vCenter 使用者名稱和密碼，以及 vCenter 連接埠號碼。
+
+
+. 選擇“*導入*”來驗證您的條目並註冊SnapCenter插件。
+
+
+.結果
+vCenter 在 *庫存* 頁面上顯示為「未管理」狀態。NetApp Backup and Recovery 尚未接管保護。
+
+如果匯入驗證失敗，NetApp Backup and Recovery 不會新增 vCenter，且 vCenter 不會顯示在 *Inventory* 頁面上。請驗證您輸入的資訊，然後再次執行匯入。
+
+
+TIP: 如果您忘記了外掛的管理員密碼，您可以從 SnapCenter 外掛虛擬應用裝置的維護主控台重設密碼。選取 *Application Configuration* > *Change username and password to login SCV UI*。
+
+
+
+[[manage-the-vcenter-in-netapp-backup-and-recovery]]
+== 在 NetApp Backup and Recovery 中管理 vCenter
+
+管理匯入的 vCenter 以移轉其資源群組、原則和快照。管理 vCenter 後，您將不再於 SnapCenter 外掛中管理這些資源。NetApp Backup and Recovery 會在一次作業中移轉整個 vCenter。
+
+.步驟
+. 從NetApp Backup and Recovery選單中，選擇 *Inventory*。
+. 選擇狀態為「未管理」的匯入 vCenter。
+. 選擇“操作”圖標image:../media/icon-action.png["操作選項"]> *查看詳情*。
+. 從工作負載頁面，選取動作圖示 image:../media/icon-action.png["操作選項"] > *管理* 以開啟 *管理 vCenter* 頁面。
++
+
+NOTE: 如果繼續，SnapCenter 外掛針對此 vCenter 的排程將會停止，且從現在起將由 NetApp Backup and Recovery 管理該 vCenter。
+
+. 選取 *是否繼續移轉？* 核取方塊，然後選取 *管理*。
+
+
+.結果
+NetApp Backup and Recovery 會為 vCenter 啟動移轉工作。移轉完成後，*清單* 頁面會顯示狀態為 "Managed" 的 vCenter，且移轉的資源會出現在清單中。移轉後，來自 SnapCenter 外掛的排程備份將不再執行，並由 NetApp Backup and Recovery 管理 vCenter。
+
+如果移轉失敗，請從 NetApp Backup and Recovery 的 *Inventory* 頁面移除 vCenter，然後再次 <<import-the-vcenter-and-snapcenter-plug-in-metadata,匯入 vCenter 與 SnapCenter 外掛中繼資料>>。
+
+
+NOTE: 如果因為缺少 SnapCenter 外掛認證資料而導致 *管理* 操作失敗，請再次匯入 SnapCenter 外掛，然後管理 vCenter。
+
+
+
+[[review-the-migrated-policies-and-protection-groups]]
+== 審查已移轉的原則和保護群組
+
+移轉後，新的原則和保護群組不包含雲端位置，且保護群組已被暫停。請審查並更新它們，以便 NetApp Backup and Recovery 能夠保護您的虛擬機器和資料儲存。
+
+.步驟
+. 審查已移轉的原則。對於要備份到物件儲存的每個原則，請編輯該原則並新增雲端位置。請參閱 link:br-use-policies-vmware-create.html["管理 VMware 備份原則"]。
+. 審查已移轉的保護群組。請參閱link:br-use-vmware-protection-groups.html["管理 VMware 保護群組"]。
+. 恢復您希望 NetApp Backup and Recovery 保護的每個保護群組。請參閱 link:br-use-vmware-protection-groups.html#resume-a-protection-groups-backup-schedule["恢復保護組的備份計劃"]。
+
+
+.結果
+保護群組變更為「受保護」狀態，且 NetApp Backup and Recovery 會執行排程備份。
+
+
+
+[[clean-up-the-snapcenter-plug-in]]
+== 清理 SnapCenter 外掛
+
+在確認備份與恢復工作流程在 NetApp Backup and Recovery 中運作正常後，移除 SnapCenter 外掛虛擬應用裝置，以避免對相同資源進行複製管理。

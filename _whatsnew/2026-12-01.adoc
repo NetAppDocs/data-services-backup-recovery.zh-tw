@@ -30,7 +30,7 @@
 
 在此版本中，NetApp Backup and Recovery 針對 Kubernetes 工作負載引進了下列增強功能：
 
-* *正式版支援隔離資源*：如果在 NetApp Console 本機部署中執行 NetApp Backup and Recovery，您可以發現、保護和還原隔離的 Kubernetes 資源。此功能已結束預覽階段，現已於此版本正式提供。
+* *正式版支援隔離資源*：如果您在 NetApp Console 本機部署中執行 NetApp Backup and Recovery，則可以發現、保護和還原隔離的 Kubernetes 資源。此功能已結束預覽階段，現已於此版本正式提供。
 
 
 有關保護 Kubernetes 工作負載的詳細資訊，請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["了解如何使用 NetApp Backup and Recovery 保護 Kubernetes 工作負載"^]。
